@@ -31,7 +31,8 @@ export default function App() {
 
   return (
     <div>
-      <h1 className="links-title">Snip</h1>
+      <h1>Snip</h1>
+      <hr />
       <URLInput
         handleCreateURL={handleCreateURL}
         urlValue={urlValue}

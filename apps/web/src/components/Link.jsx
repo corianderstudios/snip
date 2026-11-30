@@ -1,7 +1,10 @@
+import { useState } from "react";
+
 import { api } from "../api";
 
 import { IoCopyOutline } from "react-icons/io5";
 import { FaRegTrashCan } from "react-icons/fa6";
+import { IoCheckmark } from "react-icons/io5";
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-US", {
@@ -17,6 +20,8 @@ export default function Link({
   url,
   setFormattedLinks,
 }) {
+  const [copied, setCopied] = useState(false);
+
   const handleDeleteLink = async (id) => {
     try {
       await api.deleteLink(id);
@@ -26,13 +31,23 @@ export default function Link({
     }
   };
 
+  const copyLink = async (url) => {
+    try {
+      setCopied(false);
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch (err) {
+      console.error("Copy failed:", err);
+      setCopied(false);
+    }
+  };
+
   return (
     <li className="link-row">
       <div className="link-main">
         <a className="link-url">{url}</a>
         <span className="link-date">Created {formatDate(createdAt)}</span>
       </div>
-
       <a
         href={shortUrl}
         target="_blank"
@@ -42,8 +57,8 @@ export default function Link({
         {shortUrl.replace(/^https?:\/\//, "")}
       </a>
       <div className="link-actions">
-        <button className="icon-button">
-          <IoCopyOutline />
+        <button className="icon-button" onClick={() => copyLink(shortUrl)}>
+          {copied ? <IoCheckmark /> : <IoCopyOutline />}
         </button>
         <button className="icon-button" onClick={() => handleDeleteLink(id)}>
           <FaRegTrashCan />
