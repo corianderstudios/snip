@@ -6,16 +6,19 @@ export default function URLInput({ handleCreateURL, urlValue, setUrlValue }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="short-url">Enter url: </label>
+    <form className="shorten-form" onSubmit={handleSubmit}>
       <input
         id="short-url"
+        className="shorten-input"
         required
         type="url"
+        placeholder="Paste a long url"
         value={urlValue}
         onChange={(e) => setUrlValue(e.target.value)}
       />
-      <button type="submit">+ shorten link</button>
+      <button type="submit" className="shorten-button">
+        + shorten link
+      </button>
     </form>
   );
 }

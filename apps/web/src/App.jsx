@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
-import LinkContainer from "./components/Link";
+import LinkContainer from "./components/LinkContainer";
 import URLInput from "./components/URLInput";
 
 const normalizeData = (data) => {
@@ -17,12 +17,7 @@ export default function App() {
   const handleCreateURL = async () => {
     setUrlValue("");
     await api.createLink(urlValue).then((data) => {
-      const { id } = data;
-      const newLink = {
-        id,
-        shortUrl: data.shortUrl,
-      };
-      setFormattedLinks([...formattedLinks, newLink]);
+      setFormattedLinks([...formattedLinks, data]);
     });
   };
 
@@ -36,18 +31,16 @@ export default function App() {
 
   return (
     <div>
-      <h1>Snip</h1>
+      <h1 className="links-title">Snip</h1>
       <URLInput
         handleCreateURL={handleCreateURL}
         urlValue={urlValue}
         setUrlValue={setUrlValue}
       />
-      {formattedLinks && (
-        <LinkContainer
-          formattedLinks={formattedLinks}
-          setFormattedLinks={setFormattedLinks}
-        />
-      )}
+      <LinkContainer
+        formattedLinks={formattedLinks}
+        setFormattedLinks={setFormattedLinks}
+      />
     </div>
   );
 }
