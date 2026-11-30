@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { api } from "../api";
 
@@ -20,7 +20,13 @@ export default function Link({
   url,
   setFormattedLinks,
 }) {
-  const [copied, setCopied] = useState(false);
+  const [isCopied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setCopied(false);
+    }, 1000);
+  }, [isCopied]);
 
   const handleDeleteLink = async (id) => {
     try {
@@ -33,7 +39,6 @@ export default function Link({
 
   const copyLink = async (url) => {
     try {
-      setCopied(false);
       await navigator.clipboard.writeText(url);
       setCopied(true);
     } catch (err) {
@@ -58,7 +63,7 @@ export default function Link({
       </a>
       <div className="link-actions">
         <button className="icon-button" onClick={() => copyLink(shortUrl)}>
-          {copied ? <IoCheckmark /> : <IoCopyOutline />}
+          {isCopied ? <IoCheckmark /> : <IoCopyOutline />}
         </button>
         <button className="icon-button" onClick={() => handleDeleteLink(id)}>
           <FaRegTrashCan />
