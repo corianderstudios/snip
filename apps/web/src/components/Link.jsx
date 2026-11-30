@@ -48,7 +48,7 @@ export default function Link({
   };
 
   return (
-    <li className="link-row">
+    <div className="link-row">
       <div className="link-main">
         <a className="link-url">{url}</a>
         <span className="link-date">Created {formatDate(createdAt)}</span>
@@ -69,6 +69,6 @@ export default function Link({
           <FaRegTrashCan />
         </button>
       </div>
-    </li>
+    </div>
   );
 }

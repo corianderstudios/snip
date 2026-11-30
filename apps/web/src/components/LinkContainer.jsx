@@ -14,11 +14,11 @@ export default function LinkContainer({ formattedLinks, setFormattedLinks }) {
       <h3 className="links-title">
         Your Links <span className="links-count">{formattedLinks.length}</span>
       </h3>
-      <ul>
+      <div>
         {formattedLinks.map((link) => (
           <Link key={link.id} setFormattedLinks={setFormattedLinks} {...link} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
